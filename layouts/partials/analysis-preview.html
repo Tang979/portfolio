@@ -1,0 +1,20 @@
+{{- $studies := sort .studies "Date" "desc" -}}
+{{- $site := .site -}}
+<section id="game-analysis" class="analysis-preview" aria-labelledby="analysis-preview-title">
+  <div class="analysis-preview-inner">
+    <header class="analysis-preview-heading">
+      <div>
+        <p class="analysis-eyebrow"><span aria-hidden="true"></span>{{ if eq $site.Language.Lang "vi" }}Nghiên cứu game{{ else }}Game design research{{ end }}</p>
+        <h2 id="analysis-preview-title">{{ if eq $site.Language.Lang "vi" }}Phân tích game{{ else }}Game analysis{{ end }}</h2>
+        <p>{{ if eq $site.Language.Lang "vi" }}Phân tích core loop, hệ thống và những lựa chọn thiết kế định hình trải nghiệm người chơi.{{ else }}Case studies on core loops, systems, and the design choices shaping player experience.{{ end }}</p>
+      </div>
+      <a class="analysis-all-link" href="{{ "analysis/" | relLangURL }}">{{ if eq $site.Language.Lang "vi" }}Tất cả bài phân tích{{ else }}Browse all studies{{ end }} <span aria-hidden="true">→</span></a>
+    </header>
+
+    <div class="analysis-preview-grid">
+      {{ range $index, $study := first 3 $studies }}
+        {{ partial "analysis-card.html" (dict "page" $study "index" $index "featured" (eq $index 0) "site" $site) }}
+      {{ end }}
+    </div>
+  </div>
+</section>

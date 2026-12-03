@@ -1,0 +1,30 @@
+{{- $page := . -}}
+<div class="analysis-card-art analysis-art-{{ $page.Params.art_style | default "loop" }}" aria-hidden="true">
+  {{ with $page.Params.cover }}
+    <img src="{{ . | relURL }}" alt="" loading="lazy"/>
+  {{ else }}
+    {{ if eq $page.Params.art_style "playing-cards" }}
+      <span class="analysis-art-caption">{{ if eq $page.Site.Language.Lang "vi" }}Cấu trúc lượt / tính điểm{{ else }}Run structure / scoring{{ end }}</span>
+      <div class="analysis-playing-cards">
+        <div class="analysis-playing-card analysis-playing-card-back">
+          <span class="analysis-card-corner">K<svg viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12z" /></svg></span>
+          <span class="analysis-card-center">K</span>
+        </div>
+        <div class="analysis-playing-card analysis-playing-card-front">
+          <span class="analysis-card-corner">A<svg viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12z" /></svg></span>
+          <span class="analysis-card-center">A</span>
+          <span class="analysis-card-foot">BUILD / 01</span>
+        </div>
+      </div>
+      <span class="analysis-art-index">{{ if eq $page.Site.Language.Lang "vi" }}01 — Lựa chọn tạo nên build{{ else }}01 — Choice becomes a build{{ end }}</span>
+    {{ else }}
+      <span class="analysis-art-caption">{{ if eq $page.Site.Language.Lang "vi" }}Vòng lặp puzzle / chọn → xử lý → phản hồi{{ else }}Puzzle loop / choose → resolve → feedback{{ end }}</span>
+      <div class="analysis-loop">
+        <span>{{ if eq $page.Site.Language.Lang "vi" }}Chọn{{ else }}Choose{{ end }}</span><i aria-hidden="true"></i>
+        <span>{{ if eq $page.Site.Language.Lang "vi" }}Xử lý{{ else }}Resolve{{ end }}</span><i aria-hidden="true"></i>
+        <span>{{ if eq $page.Site.Language.Lang "vi" }}Phản hồi{{ else }}Feedback{{ end }}</span>
+      </div>
+      <span class="analysis-art-index">{{ if eq $page.Site.Language.Lang "vi" }}Lựa chọn / luật / kết quả{{ else }}Choice / rule / payoff{{ end }}</span>
+    {{ end }}
+  {{ end }}
+</div>

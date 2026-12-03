@@ -1,0 +1,29 @@
+{{- $page := .page -}}
+{{- $description := $page.Params.card_description | default $page.Params.design_question | default $page.Description | default $page.Summary -}}
+{{- $cardIcon := "" -}}
+{{- with $page.Params.card_icon -}}
+  {{- if fileExists (printf "static%s" .) -}}
+    {{- $cardIcon = . -}}
+  {{- else -}}
+    {{- warnf "analysis card icon %q for %s does not exist in static/" . $page.File.Path -}}
+  {{- end -}}
+{{- end -}}
+<a class="analysis-card{{ if .featured }} analysis-card-featured{{ end }}" href="{{ $page.RelPermalink }}">
+  <span class="analysis-card-icon" aria-hidden="true">
+    {{- if $cardIcon }}
+      <img src="{{ $cardIcon | relURL }}" alt="" width="480" height="480" loading="lazy" />
+    {{- else }}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="5" cy="5" r="2" />
+        <circle cx="19" cy="19" r="2" />
+        <path d="M7 5h4a4 4 0 0 1 4 4v4a4 4 0 0 0 4 4" />
+      </svg>
+    {{- end }}
+  </span>
+  <div class="analysis-card-copy">
+    <p class="analysis-card-kicker">{{ $page.Params.genre | default (cond (eq $page.Site.Language.Lang "vi") "Puzzle design" "Puzzle design") }}</p>
+    <h3>{{ $page.Title }}</h3>
+    <p class="analysis-card-description">{{ $description | plainify | truncate 190 }}</p>
+    <span class="analysis-card-action">{{ if eq $page.Site.Language.Lang "vi" }}Đọc case study{{ else }}Read case study{{ end }} <span aria-hidden="true">↗</span></span>
+  </div>
+</a>

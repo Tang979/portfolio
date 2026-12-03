@@ -1,4 +1,5 @@
 <header id="site-header">
+  {{ $analysisStudies := where .Site.RegularPages "Section" "analysis" }}
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
 
     <!-- Logo / SEED.DEV -->
@@ -26,10 +27,16 @@
     <nav class="hidden md:flex items-center gap-8">
       {{ if eq .Site.Language.Lang "vi" }}
         <a href="/vi/#work-studio" class="nav-link">Dự Án</a>
+        {{ if $analysisStudies }}
+          <a href="{{ "analysis/" | relLangURL }}" class="nav-link" {{ if and (not .IsHome) .FirstSection (eq .FirstSection.Section "analysis") }}aria-current="page"{{ end }}>Phân tích game</a>
+        {{ end }}
         <a href="/#about"   class="nav-link">Giới Thiệu</a>
         <a href="/#contact" class="nav-link">Liên Hệ</a>
       {{ else }}
         <a href="/#work-studio" class="nav-link">Work</a>
+        {{ if $analysisStudies }}
+          <a href="{{ "analysis/" | relLangURL }}" class="nav-link" {{ if and (not .IsHome) .FirstSection (eq .FirstSection.Section "analysis") }}aria-current="page"{{ end }}>Game analysis</a>
+        {{ end }}
         <a href="/#about"   class="nav-link">About</a>
         <a href="/#contact" class="nav-link">Contact</a>
       {{ end }}
@@ -153,17 +160,48 @@
 }());
 </script>
 
+<script>
+(function () {
+  var header = document.getElementById('site-header');
+  if (!header) return;
+
+  var scheduled = false;
+  function updatePageProgress() {
+    var pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = pageHeight > 0 ? window.scrollY / pageHeight : 0;
+    header.style.setProperty('--page-progress', Math.max(0, Math.min(progress, 1)).toFixed(4));
+    scheduled = false;
+  }
+
+  function requestProgressUpdate() {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(updatePageProgress);
+  }
+
+  window.addEventListener('scroll', requestProgressUpdate, { passive: true });
+  window.addEventListener('resize', requestProgressUpdate);
+  updatePageProgress();
+}());
+</script>
+
 <div id="mobile-menu" role="dialog" aria-modal="true"
      aria-label="{{ if eq .Site.Language.Lang "vi" }}Điều hướng{{ else }}Navigation{{ end }}">
   <button id="menu-close" class="absolute top-6 right-6" aria-label="{{ if eq .Site.Language.Lang "vi" }}Đóng menu{{ else }}Close menu{{ end }}">×</button>
   {{ if eq .Site.Language.Lang "vi" }}
     <a href="/vi/#work-studio" onclick="closeMobileMenu()">Dự án</a>
+    {{ if $analysisStudies }}
+      <a href="{{ "analysis/" | relLangURL }}" onclick="closeMobileMenu()">Phân tích game</a>
+    {{ end }}
     <a href="/vi/#about" onclick="closeMobileMenu()">Giới thiệu</a>
     <a href="/vi/#contact" onclick="closeMobileMenu()">Liên hệ</a>
     <a href="mailto:{{ .Site.Params.email }}" class="btn-primary" onclick="closeMobileMenu()">Gửi email</a>
     <button class="mobile-menu-language" onclick="closeMobileMenu(); toggleLanguage()">English · EN</button>
   {{ else }}
     <a href="/#work-studio" onclick="closeMobileMenu()">Work</a>
+    {{ if $analysisStudies }}
+      <a href="{{ "analysis/" | relLangURL }}" onclick="closeMobileMenu()">Game analysis</a>
+    {{ end }}
     <a href="/#about" onclick="closeMobileMenu()">About</a>
     <a href="/#contact" onclick="closeMobileMenu()">Contact</a>
     <a href="mailto:{{ .Site.Params.email }}" class="btn-primary" onclick="closeMobileMenu()">Email me</a>

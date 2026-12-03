@@ -15,6 +15,7 @@
 
 
 <link rel="stylesheet" href="/css/output.css" />
+<link rel="stylesheet" href="/css/analysis.css" />
 
 
 <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
@@ -24,6 +25,7 @@
 <body>
 
   <header id="site-header">
+  
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
 
     
@@ -51,6 +53,7 @@
     <nav class="hidden md:flex items-center gap-8">
       
         <a href="/#work-studio" class="nav-link">Work</a>
+        
         <a href="/#about"   class="nav-link">About</a>
         <a href="/#contact" class="nav-link">Contact</a>
       
@@ -174,11 +177,37 @@
 }());
 </script>
 
+<script>
+(function () {
+  var header = document.getElementById('site-header');
+  if (!header) return;
+
+  var scheduled = false;
+  function updatePageProgress() {
+    var pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = pageHeight > 0 ? window.scrollY / pageHeight : 0;
+    header.style.setProperty('--page-progress', Math.max(0, Math.min(progress, 1)).toFixed(4));
+    scheduled = false;
+  }
+
+  function requestProgressUpdate() {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(updatePageProgress);
+  }
+
+  window.addEventListener('scroll', requestProgressUpdate, { passive: true });
+  window.addEventListener('resize', requestProgressUpdate);
+  updatePageProgress();
+}());
+</script>
+
 <div id="mobile-menu" role="dialog" aria-modal="true"
      aria-label="Navigation">
   <button id="menu-close" class="absolute top-6 right-6" aria-label="Close menu">×</button>
   
     <a href="/#work-studio" onclick="closeMobileMenu()">Work</a>
+    
     <a href="/#about" onclick="closeMobileMenu()">About</a>
     <a href="/#contact" onclick="closeMobileMenu()">Contact</a>
     <a href="mailto:tuankhoa542003@gmail.com" class="btn-primary" onclick="closeMobileMenu()">Email me</a>
@@ -313,6 +342,9 @@
   </div>
 </section>
 
+
+    
+    
 
     
     
@@ -2037,11 +2069,11 @@
     <div class="grid lg:grid-cols-5 gap-12 items-start">
       <div class="lg:col-span-3 reveal-left about-copy">
         
-          <p>I am a <strong>Game Designer</strong> with a <strong>Software Engineering</strong> degree and hands-on experience across mobile casual and puzzle titles. My unique value sits at the intersection of <strong>technical prototyping</strong> and <strong>cross-functional design communication</strong> — I can prototype mechanics in Unity/C#, validate them with data and playtesting, and hand them off cleanly to engineering and art.</p>
+          <p>I&rsquo;m a <strong>Game Designer</strong> with a degree in Software Engineering, focused on <strong>game feel and player experience</strong>, two factors I believe are the foundation of long-term player retention. My strength is <strong>combining technical experimentation with gameplay design</strong>: I build mechanic prototypes myself in <strong>Unity/C#</strong>, validate them through data and playtesting, and work with developers and artists to bring ideas into the product. My hands-on experience comes from casual and puzzle mobile games, where I learned to use data to identify problems and game feel to solve them.</p>
         
-          <p>At Rainbow5s, I analyzed gameplay telemetry to tune difficulty curves, balanced in-game economies and booster systems, and designed levels for multiple live mobile titles. I author Game Design Documents (GDDs) to align stakeholders and iterate rapidly based on player feedback.</p>
+          <p>At Rainbow5s, I designed levels for <strong>10+ mobile titles</strong> while analyzing gameplay data to tune <strong>difficulty, in-game economy, and the booster system</strong>. To me, data only shows where players drop off. To understand why, I observe playtests and examine the feel of each interaction: input feedback, level pacing, and the moment a player feels &ldquo;I almost won&rdquo; or &ldquo;I truly won.&rdquo;</p>
         
-          <p>My design practice is grounded in <strong>Gameplay Mechanics, System Design, Level Design, and Game Balancing</strong>. Every decision is driven by player data, validated through playtesting, and refined through iteration — ensuring mechanics serve the player experience first.</p>
+          <p>Thanks to my Software Engineering background, I prototype mechanics myself in Unity/C# to validate ideas early, then write clear GDDs so developers and artists can implement them together.</p>
         
 
         <section class="about-experience">
@@ -2282,6 +2314,18 @@
     });
 
      
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      cards.forEach(function (card) {
+        card.addEventListener('pointermove', function (event) {
+          var bounds = card.getBoundingClientRect();
+          card.style.setProperty('--pointer-x', (event.clientX - bounds.left) + 'px');
+          card.style.setProperty('--pointer-y', (event.clientY - bounds.top) + 'px');
+        });
+      });
+    }
+
+     
     document.querySelectorAll('.project-carousel-section').forEach(function (section) {
       var viewport = section.querySelector('[data-project-carousel]');
       var controls = section.querySelector('.project-carousel-controls');
@@ -2320,11 +2364,15 @@
         var maxScroll = viewport.scrollWidth - viewport.clientWidth;
         var step = cardStep();
         var currentIndex = step > 0 ? Math.round(viewport.scrollLeft / step) : 0;
-        var canScrollBack = viewport.scrollLeft > 1;
+        var canScrollBack = viewport.scrollLeft > 8;
         var canScrollForward = maxScroll - viewport.scrollLeft > 1;
 
+        viewport.classList.toggle('has-more-left', canScrollBack);
+        viewport.classList.toggle('has-more-right', canScrollForward);
+
         carouselCards.forEach(function (card, index) {
-          card.classList.toggle('project-card-peek', index === currentIndex + shownCount);
+          card.classList.toggle('project-card-peek', canScrollForward && index === currentIndex + shownCount);
+          card.classList.toggle('project-card-peek-left', canScrollBack && index === currentIndex - 1);
         });
 
         controls.hidden = !canScrollBack && !canScrollForward;
@@ -2332,18 +2380,23 @@
         next.disabled = !canScrollForward;
       }
 
-      function scrollOneCard(direction) {
+      function scrollVisiblePage(direction) {
         var step = cardStep();
         if (step <= 0) return;
+        var shownCount = visibleCardCount();
+        var currentIndex = Math.round(viewport.scrollLeft / step);
+        var maxStartIndex = Math.max(0, carouselCards.length - shownCount);
+        var targetIndex = Math.max(0, Math.min(maxStartIndex, currentIndex + shownCount * direction));
+        var maxScroll = viewport.scrollWidth - viewport.clientWidth;
 
-        viewport.scrollBy({
-          left: step * direction,
+        viewport.scrollTo({
+          left: Math.min(targetIndex * step, maxScroll),
           behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
         });
       }
 
-      previous.addEventListener('click', function () { scrollOneCard(-1); });
-      next.addEventListener('click', function () { scrollOneCard(1); });
+      previous.addEventListener('click', function () { scrollVisiblePage(-1); });
+      next.addEventListener('click', function () { scrollVisiblePage(1); });
       viewport.addEventListener('scroll', updateCarousel, { passive: true });
       window.addEventListener('resize', updateCarousel);
       window.addEventListener('resize', updateTextOverflow);

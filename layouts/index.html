@@ -12,6 +12,11 @@
     <!-- ─── Hero ─────────────────────────────────── -->
     {{ partial "hero.html" . }}
 
+    {{ $analysisStudies := where .Site.RegularPages "Section" "analysis" }}
+    {{ if $analysisStudies }}
+      {{ partial "analysis-preview.html" (dict "studies" $analysisStudies "site" .Site) }}
+    {{ end }}
+
     {{ $projects := .Site.Data.projects }}
     {{ if and (eq .Site.Language.Lang "vi") .Site.Data.vi.projects }}
       {{ $projects = .Site.Data.vi.projects }}
@@ -192,6 +197,18 @@
       observer.observe(card);
     });
 
+    /* Soft pointer light on desktop cards; skip touch and reduced-motion users. */
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      cards.forEach(function (card) {
+        card.addEventListener('pointermove', function (event) {
+          var bounds = card.getBoundingClientRect();
+          card.style.setProperty('--pointer-x', (event.clientX - bounds.left) + 'px');
+          card.style.setProperty('--pointer-y', (event.clientY - bounds.top) + 'px');
+        });
+      });
+    }
+
     /* ── Project carousels ───────────────────── */
     document.querySelectorAll('.project-carousel-section').forEach(function (section) {
       var viewport = section.querySelector('[data-project-carousel]');
@@ -231,11 +248,15 @@
         var maxScroll = viewport.scrollWidth - viewport.clientWidth;
         var step = cardStep();
         var currentIndex = step > 0 ? Math.round(viewport.scrollLeft / step) : 0;
-        var canScrollBack = viewport.scrollLeft > 1;
+        var canScrollBack = viewport.scrollLeft > 8;
         var canScrollForward = maxScroll - viewport.scrollLeft > 1;
 
+        viewport.classList.toggle('has-more-left', canScrollBack);
+        viewport.classList.toggle('has-more-right', canScrollForward);
+
         carouselCards.forEach(function (card, index) {
-          card.classList.toggle('project-card-peek', index === currentIndex + shownCount);
+          card.classList.toggle('project-card-peek', canScrollForward && index === currentIndex + shownCount);
+          card.classList.toggle('project-card-peek-left', canScrollBack && index === currentIndex - 1);
         });
 
         controls.hidden = !canScrollBack && !canScrollForward;
@@ -243,18 +264,23 @@
         next.disabled = !canScrollForward;
       }
 
-      function scrollOneCard(direction) {
+      function scrollVisiblePage(direction) {
         var step = cardStep();
         if (step <= 0) return;
+        var shownCount = visibleCardCount();
+        var currentIndex = Math.round(viewport.scrollLeft / step);
+        var maxStartIndex = Math.max(0, carouselCards.length - shownCount);
+        var targetIndex = Math.max(0, Math.min(maxStartIndex, currentIndex + shownCount * direction));
+        var maxScroll = viewport.scrollWidth - viewport.clientWidth;
 
-        viewport.scrollBy({
-          left: step * direction,
+        viewport.scrollTo({
+          left: Math.min(targetIndex * step, maxScroll),
           behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
         });
       }
 
-      previous.addEventListener('click', function () { scrollOneCard(-1); });
-      next.addEventListener('click', function () { scrollOneCard(1); });
+      previous.addEventListener('click', function () { scrollVisiblePage(-1); });
+      next.addEventListener('click', function () { scrollVisiblePage(1); });
       viewport.addEventListener('scroll', updateCarousel, { passive: true });
       window.addEventListener('resize', updateCarousel);
       window.addEventListener('resize', updateTextOverflow);

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode | default "en" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="analysis-site">
+  {{ partial "header.html" . }}
+
+  {{ $studies := sort .RegularPages "Date" "desc" }}
+  <main class="analysis-index">
+    <header class="analysis-index-hero">
+      <div class="analysis-index-intro">
+        <a class="analysis-back-link" href="{{ .Site.Home.RelPermalink }}">← {{ if eq .Site.Language.Lang "vi" }}Portfolio{{ else }}Portfolio home{{ end }}</a>
+        <p class="analysis-eyebrow"><span aria-hidden="true"></span>{{ if eq .Site.Language.Lang "vi" }}Sổ tay thiết kế / {{ len $studies }} nghiên cứu{{ else }}Design journal / {{ printf "%02d" (len $studies) }} {{ if eq (len $studies) 1 }}study{{ else }}studies{{ end }}{{ end }}</p>
+        <h1>{{ if eq .Site.Language.Lang "vi" }}Phân tích game<em>qua lăng kính thiết kế</em>{{ else }}Games, examined<em>through a design lens</em>{{ end }}</h1>
+        <p>{{ .Description }}</p>
+        <div class="analysis-index-rule">
+          <span>01</span>
+          <span>{{ if eq .Site.Language.Lang "vi" }}Quan sát / giả thuyết / đề xuất{{ else }}Observe / hypothesize / propose{{ end }}</span>
+          <span aria-hidden="true">↘</span>
+        </div>
+      </div>
+      {{ with index $studies 0 }}
+        {{ partial "analysis-card.html" (dict "page" . "featured" true "site" $.Site) }}
+      {{ end }}
+    </header>
+
+    <section class="analysis-index-content" aria-labelledby="analysis-studies-title">
+      <div class="analysis-index-toolbar">
+        <h2 id="analysis-studies-title">{{ if eq .Site.Language.Lang "vi" }}Thư viện case study{{ else }}Case study library{{ end }}</h2>
+        <span>{{ if eq .Site.Language.Lang "vi" }}Chọn game để xem phân tích{{ else }}Select a game to explore the analysis{{ end }}</span>
+      </div>
+      {{ if $studies }}
+        <div class="analysis-index-grid">
+          {{ range $index, $study := $studies }}
+            {{ partial "analysis-card.html" (dict "page" $study "index" $index "featured" (eq $index 0) "site" $.Site) }}
+          {{ end }}
+        </div>
+      {{ else }}
+        <p class="analysis-empty-state">{{ if eq .Site.Language.Lang "vi" }}Các nghiên cứu game sẽ xuất hiện tại đây.{{ else }}Game design studies will appear here.{{ end }}</p>
+      {{ end }}
+    </section>
+
+    <footer class="analysis-index-footer">
+      <span>{{ if eq .Site.Language.Lang "vi" }}Tuấn Khoa / Thiết kế game{{ else }}Tuan Khoa / Game design{{ end }}</span>
+      <a href="{{ if eq .Site.Language.Lang "vi" }}/vi/#contact{{ else }}/#contact{{ end }}">{{ if eq .Site.Language.Lang "vi" }}Liên hệ{{ else }}Get in touch{{ end }} <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+
+  {{ partial "footer.html" . }}
+</body>
+</html>

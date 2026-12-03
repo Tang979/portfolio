@@ -32,9 +32,9 @@ hero:
 about:
   section_title: "Từ cơ chế đến trải nghiệm người chơi"
   bio:
-  - "Tôi là nhà thiết kế game, tốt nghiệp ngành Kỹ thuật Phần mềm và có kinh nghiệm thực tế với game casual và giải đố trên mobile. Điểm mạnh của tôi là kết hợp thử nghiệm kỹ thuật với thiết kế gameplay: tôi có thể tạo nguyên mẫu cơ chế bằng Unity/C#, kiểm chứng qua dữ liệu và playtesting, rồi phối hợp rõ ràng với lập trình viên và nghệ sĩ."
-  - "Tại Rainbow5s, tôi phân tích dữ liệu gameplay để điều chỉnh độ khó, cân bằng kinh tế trong game và hệ thống booster, đồng thời thiết kế màn chơi cho nhiều tựa game mobile. Tôi viết tài liệu thiết kế game (GDD) để thống nhất yêu cầu giữa các bên và cập nhật thiết kế theo phản hồi của người chơi."
-  - "Tôi tập trung vào cơ chế gameplay, thiết kế hệ thống, thiết kế màn chơi và cân bằng game. Các quyết định thiết kế được kiểm chứng bằng dữ liệu và playtesting, sau đó điều chỉnh để phù hợp với trải nghiệm người chơi."
+  - "Tôi là **Game Designer** tốt nghiệp ngành **Kỹ thuật Phần mềm**, tập trung vào **cảm giác chơi và trải nghiệm người chơi**, hai yếu tố tôi tin là nền tảng để giữ chân người chơi lâu dài. Điểm mạnh của tôi là **kết hợp thử nghiệm kỹ thuật với thiết kế gameplay**: tôi tự tạo nguyên mẫu cơ chế bằng **Unity/C#**, kiểm chứng qua dữ liệu và playtest, rồi phối hợp với Dev và Artist để đưa ý tưởng vào sản phẩm. Kinh nghiệm thực tế của tôi đến từ game casual và giải đố trên mobile, nơi tôi học cách dùng dữ liệu để phát hiện vấn đề và dùng cảm giác chơi để giải quyết nó."
+  - "Tại Rainbow5s, tôi thiết kế màn chơi cho **10+ tựa game mobile**, đồng thời phân tích dữ liệu gameplay để điều chỉnh **độ khó, kinh tế trong game và hệ thống booster**. Với tôi, dữ liệu chỉ cho thấy người chơi bỏ đi ở đâu. Để hiểu vì sao, tôi quan sát playtest và xem xét cảm giác của từng tương tác: phản hồi khi thao tác, nhịp độ của màn chơi, và khoảnh khắc người chơi thấy \"mình suýt thắng\" hay \"mình thắng thật sự\"."
+  - "Nhờ nền tảng Kỹ thuật Phần mềm, tôi tự làm nguyên mẫu cơ chế bằng Unity/C# để kiểm chứng ý tưởng sớm, rồi viết **GDD** rõ ràng để lập trình viên và nghệ sĩ cùng triển khai."
 
   experience:
     - title: "Thực tập sinh Thiết kế Game"

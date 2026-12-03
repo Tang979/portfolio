@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode | default "en" }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="analysis-site">
+  {{ partial "header.html" . }}
+
+  <main class="analysis-detail">
+    <a class="analysis-back-link" href="{{ "analysis/" | relLangURL }}">← {{ if eq .Site.Language.Lang "vi" }}Tất cả phân tích{{ else }}All game studies{{ end }}</a>
+
+    <header class="analysis-detail-hero">
+      <div class="analysis-detail-copy">
+        <p class="analysis-eyebrow"><span aria-hidden="true"></span>{{ if eq .Site.Language.Lang "vi" }}Case study / {{ .Params.genre | default "Thiết kế game" }}{{ else }}Case study / {{ .Params.genre | default "Game design" }}{{ end }}</p>
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.design_question }}<p class="analysis-detail-question">{{ . }}</p>{{ end }}
+        <p class="analysis-detail-deck">{{ .Description }}</p>
+      </div>
+      {{ partial "analysis-art.html" . }}
+    </header>
+
+    <dl class="analysis-facts">
+      {{ with .Params.game }}<div><dt>{{ if eq $.Site.Language.Lang "vi" }}Game{{ else }}Game{{ end }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.genre }}<div><dt>{{ if eq $.Site.Language.Lang "vi" }}Thể loại{{ else }}Genre{{ end }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.platform }}<div><dt>{{ if eq $.Site.Language.Lang "vi" }}Nền tảng{{ else }}Platforms{{ end }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.developer }}<div><dt>{{ if eq $.Site.Language.Lang "vi" }}Nhà phát triển{{ else }}Developer{{ end }}</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.publisher }}<div><dt>{{ if eq $.Site.Language.Lang "vi" }}Nhà phát hành{{ else }}Publisher{{ end }}</dt><dd>{{ . }}</dd></div>{{ end }}
+    </dl>
+
+    <div class="analysis-method-note">
+      <span>{{ if eq .Site.Language.Lang "vi" }}Phương pháp{{ else }}Method{{ end }}</span>
+      <p>{{ .Params.method_note | default (cond (eq .Site.Language.Lang "vi") "Phân biệt thông tin từ nguồn công khai với giả thuyết thiết kế." "Separate public-source facts from design hypotheses.") }}</p>
+      <small>{{ .Date.Format "Jan 2006" }} · {{ .ReadingTime }} {{ if eq .Site.Language.Lang "vi" }}phút đọc{{ else }}min read{{ end }}</small>
+    </div>
+
+    <div class="analysis-article-layout">
+      <aside class="analysis-article-aside">
+        {{ if .TableOfContents }}
+          {{ $tocLabel := cond (eq .Site.Language.Lang "vi") "Mục lục bài viết" "Case study contents" }}
+          {{ $toc := replaceRE "<nav id=\"TableOfContents\">" (printf "<nav id=\"TableOfContents\" aria-label=\"%s\">" $tocLabel) .TableOfContents }}
+          <div
+            class="analysis-toc"
+            data-expand-label="{{ if eq .Site.Language.Lang "vi" }}Mở các mục con{{ else }}Expand subsections{{ end }}"
+            data-collapse-label="{{ if eq .Site.Language.Lang "vi" }}Thu gọn các mục con{{ else }}Collapse subsections{{ end }}"
+          >
+            <h2>{{ if eq .Site.Language.Lang "vi" }}Trong bài này{{ else }}In this study{{ end }}</h2>
+            {{ $toc | safeHTML }}
+          </div>
+        {{ end }}
+      </aside>
+
+      <article class="analysis-article-body">
+        {{ .Content }}
+      </article>
+    </div>
+
+    <footer class="analysis-article-next">
+      <a href="{{ "analysis/" | relLangURL }}">← {{ if eq .Site.Language.Lang "vi" }}Quay lại thư viện phân tích{{ else }}Back to the study library{{ end }}</a>
+    </footer>
+  </main>
+
+  {{ partial "footer.html" . }}
+  <script src="{{ "js/analysis-toc.js" | relURL }}"></script>
+</body>
+</html>

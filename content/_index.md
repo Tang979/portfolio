@@ -32,9 +32,9 @@ hero:
 about:
   section_title: "From Mechanics to Player Experience"
   bio:
-  - "I am a **Game Designer** with a **Software Engineering** degree and hands-on experience across mobile casual and puzzle titles. My unique value sits at the intersection of **technical prototyping** and **cross-functional design communication** — I can prototype mechanics in Unity/C#, validate them with data and playtesting, and hand them off cleanly to engineering and art."
-  - "At Rainbow5s, I analyzed gameplay telemetry to tune difficulty curves, balanced in-game economies and booster systems, and designed levels for multiple live mobile titles. I author Game Design Documents (GDDs) to align stakeholders and iterate rapidly based on player feedback."
-  - "My design practice is grounded in **Gameplay Mechanics, System Design, Level Design, and Game Balancing**. Every decision is driven by player data, validated through playtesting, and refined through iteration — ensuring mechanics serve the player experience first."
+  - "I'm a **Game Designer** with a degree in Software Engineering, focused on **game feel and player experience**, two factors I believe are the foundation of long-term player retention. My strength is **combining technical experimentation with gameplay design**: I build mechanic prototypes myself in **Unity/C#**, validate them through data and playtesting, and work with developers and artists to bring ideas into the product. My hands-on experience comes from casual and puzzle mobile games, where I learned to use data to identify problems and game feel to solve them."
+  - "At Rainbow5s, I designed levels for **10+ mobile titles** while analyzing gameplay data to tune **difficulty, in-game economy, and the booster system**. To me, data only shows where players drop off. To understand why, I observe playtests and examine the feel of each interaction: input feedback, level pacing, and the moment a player feels \"I almost won\" or \"I truly won.\""
+  - "Thanks to my Software Engineering background, I prototype mechanics myself in Unity/C# to validate ideas early, then write clear GDDs so developers and artists can implement them together."
 
   experience:
     - title: "Game Designer Intern"

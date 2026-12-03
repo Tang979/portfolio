@@ -14,6 +14,7 @@
 
 
 <link rel="stylesheet" href="/css/output.css" />
+<link rel="stylesheet" href="/css/analysis.css" />
 
 
 <link rel="apple-touch-icon" sizes="180x180" href="/icon/apple-touch-icon.png">
@@ -22,6 +23,7 @@
 </head>
 <body>
   <header id="site-header">
+  
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
 
     
@@ -49,6 +51,7 @@
     <nav class="hidden md:flex items-center gap-8">
       
         <a href="/vi/#work-studio" class="nav-link">Dự Án</a>
+        
         <a href="/#about"   class="nav-link">Giới Thiệu</a>
         <a href="/#contact" class="nav-link">Liên Hệ</a>
       
@@ -172,11 +175,37 @@
 }());
 </script>
 
+<script>
+(function () {
+  var header = document.getElementById('site-header');
+  if (!header) return;
+
+  var scheduled = false;
+  function updatePageProgress() {
+    var pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = pageHeight > 0 ? window.scrollY / pageHeight : 0;
+    header.style.setProperty('--page-progress', Math.max(0, Math.min(progress, 1)).toFixed(4));
+    scheduled = false;
+  }
+
+  function requestProgressUpdate() {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(updatePageProgress);
+  }
+
+  window.addEventListener('scroll', requestProgressUpdate, { passive: true });
+  window.addEventListener('resize', requestProgressUpdate);
+  updatePageProgress();
+}());
+</script>
+
 <div id="mobile-menu" role="dialog" aria-modal="true"
      aria-label="Điều hướng">
   <button id="menu-close" class="absolute top-6 right-6" aria-label="Đóng menu">×</button>
   
     <a href="/vi/#work-studio" onclick="closeMobileMenu()">Dự án</a>
+    
     <a href="/vi/#about" onclick="closeMobileMenu()">Giới thiệu</a>
     <a href="/vi/#contact" onclick="closeMobileMenu()">Liên hệ</a>
     <a href="mailto:tuankhoa542003@gmail.com" class="btn-primary" onclick="closeMobileMenu()">Gửi email</a>
